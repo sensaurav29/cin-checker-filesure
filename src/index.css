@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.5rem;
+    overscroll-behavior: none;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-container-low;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-outline-variant rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-outline;
+  }
+}
+
+@layer components {
+  /* Material Symbols utility */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  /* Tactile card base */
+  .card-tactile {
+    @apply bg-surface-container-lowest rounded-2xl shadow-card;
+  }
+
+  .card-tactile-sm {
+    @apply bg-surface-container-lowest rounded-2xl shadow-card-sm;
+  }
+
+  /* Inset well for inputs */
+  .inset-well {
+    @apply bg-surface-container-low rounded-xl shadow-inset-well;
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    @apply px-4 py-2 rounded-xl font-body text-body-md font-semibold text-on-primary
+           bg-gradient-to-r from-primary to-primary-container
+           shadow-btn-primary hover:shadow-btn-primary-hover hover:brightness-105
+           active:scale-[0.98] transition-all duration-150 flex items-center gap-2 cursor-pointer;
+  }
+
+  /* Secondary neumorphic button */
+  .btn-secondary {
+    @apply px-space-sm py-1.5 rounded-lg bg-surface-container text-on-surface font-body text-body-sm
+           shadow-btn-secondary hover:bg-surface-container-high
+           active:scale-[0.97] transition-all duration-150 flex items-center gap-1 cursor-pointer;
+  }
+
+  /* Preset chip */
+  .preset-chip {
+    @apply px-2.5 py-1 rounded-lg bg-surface-container-lowest text-on-surface font-mono text-code-sm
+           shadow-preset hover:bg-surface-container active:scale-95 transition-all duration-150 cursor-pointer;
+  }
+
+  /* Status badge base */
+  .badge {
+    @apply px-2.5 py-1 rounded-full font-body text-label-md flex items-center gap-1.5;
+  }
+}
+
+/* Shake animation for invalid inputs */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-4px); }
+  30%       { transform: translateX(4px); }
+  45%       { transform: translateX(-4px); }
+  60%       { transform: translateX(4px); }
+  75%       { transform: translateX(-2px); }
+  90%       { transform: translateX(2px); }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Notebook cell fade-in */
+@keyframes cellFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cell-enter {
+  animation: cellFadeIn 0.25s ease-out forwards;
+}
