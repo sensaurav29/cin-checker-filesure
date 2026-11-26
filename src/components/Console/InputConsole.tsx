@@ -49,7 +49,7 @@ export function InputConsole({
         <div className="flex items-center justify-between pb-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-code-md text-primary font-bold px-2 py-0.5 rounded bg-primary-fixed">
-              In [ 1 ]:
+              Insert List of CINs here :
             </span>
             <span className="font-body text-label-md text-on-surface-variant uppercase tracking-wider">
               MCA Query Stream
@@ -187,12 +187,11 @@ export function InputConsole({
           {BATCH_SAMPLES.map(s => (
             <div key={s.identifier} className="flex items-center justify-between gap-2">
               <span className={s.note === 'error' ? 'text-error' : ''}>{s.identifier}</span>
-              <span className={`font-body text-label-md shrink-0 ${
-                s.note === 'error' ? 'text-error' :
-                s.note === 'llpin' ? 'text-tertiary-container' :
-                s.note === 'cin-goi' ? 'text-primary' :
-                'text-tertiary'
-              }`}>{s.label}</span>
+              <span className={`font-body text-label-md shrink-0 ${s.note === 'error' ? 'text-error' :
+                  s.note === 'llpin' ? 'text-tertiary-container' :
+                    s.note === 'cin-goi' ? 'text-primary' :
+                      'text-tertiary'
+                }`}>{s.label}</span>
             </div>
           ))}
         </div>
@@ -202,7 +201,7 @@ export function InputConsole({
 }
 
 const CIN_ANATOMY_ITEMS = [
-  { pos: 'Pos 1 (1 char)',   desc: 'Listing Status (L = Listed, U = Unlisted)', color: 'text-primary' },
+  { pos: 'Pos 1 (1 char)', desc: 'Listing Status (L = Listed, U = Unlisted)', color: 'text-primary' },
   { pos: 'Pos 2–6 (5 digits)', desc: 'NIC Code (Industry Classification)', color: 'text-tertiary-container' },
   { pos: 'Pos 7–8 (2 chars)', desc: 'State / UT Code (e.g., MH, DL, KA)', color: 'text-secondary' },
   { pos: 'Pos 9–12 (4 digits)', desc: 'Incorporation Year (1800–present)', color: 'text-primary' },
